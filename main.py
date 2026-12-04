@@ -207,12 +207,44 @@ def png_bytes():
             chunk(b"IEND", b""))
 
 
+def draw_market_icons():
+    # An oil drop on the left of the markets band, a coin on the right.
+    blob(52, 980, 9, ORANGE)
+    fill(49, 966, 6, 8, ORANGE)
+    blob(972, 978, 10, SUN)
+    draw_text(968, 972, "$", 2, NAVY)
+
+
 def draw_lead_image():
     # A Saudi military base in the desert after a strike: hazy sky, low
     # sun, sand, barracks, a watchtower, smoke and fire.
     border(28, 144, 452, 288, INK, 2)
     fill(30, 146, 448, 150, SKY)
     blob(408, 190, 24, SUN)
+    # Distant city skyline on the horizon, behind the smoke.
+    for bx, bh in ((36, 22), (74, 30), (118, 18), (150, 26), (196, 20),
+                   (240, 32), (288, 24), (330, 28), (380, 18), (420, 26)):
+        fill(30 + bx, 296 - bh, 26, bh, (150, 128, 96))
+    # Low sun with short rays.
+    for rx, ry, rw, rh in ((408, 152, 3, 10), (408, 218, 3, 10),
+                           (370, 190, 10, 3), (436, 190, 10, 3),
+                           (380, 162, 8, 3), (428, 162, 8, 3),
+                           (380, 210, 8, 3), (428, 210, 8, 3)):
+        fill(rx, ry, rw, rh, SUN)
+    # Birds over the desert, far from the smoke.
+    for bx, by in ((250, 170), (272, 160), (292, 172), (330, 158), (352, 170)):
+        fill(bx, by, 7, 2, DARK)
+        fill(bx + 7, by - 2, 7, 2, DARK)
+    # A second flock, higher up.
+    for bx, by in ((420, 158), (442, 150), (462, 160)):
+        fill(bx, by, 6, 2, DARK)
+        fill(bx + 6, by - 2, 6, 2, DARK)
+    # A helicopter circling above the base.
+    fill(300, 210, 26, 10, DARK)
+    fill(326, 213, 16, 4, DARK)
+    fill(296, 208, 6, 6, DARK)
+    fill(288, 206, 40, 2, DARK)
+    fill(306, 222, 4, 6, DARK)
     # Smoke rising over the base.
     blob(140, 196, 18, GRAY_D)
     blob(168, 176, 22, SMOKE)
@@ -224,6 +256,15 @@ def draw_lead_image():
     blob(188, 248, 10, ORANGE)
     # Sand.
     fill(30, 296, 448, 134, SAND)
+    # Dunes rolling across the sand.
+    blob(120, 330, 40, (196, 164, 110))
+    blob(330, 350, 52, (196, 164, 110))
+    blob(430, 320, 34, (202, 170, 116))
+    # A track across the sand to the gate.
+    for tx in range(40, 460, 24):
+        fill(tx, 408, 12, 3, (170, 140, 96))
+    for tx in range(52, 460, 24):
+        fill(tx, 418, 12, 2, (170, 140, 96))
     # Barracks and stores.
     fill(52, 332, 130, 62, BLDG)
     fill(52, 332, 130, 6, DARK)
@@ -250,6 +291,9 @@ def draw_lead_image():
     for i, (tx, ty) in enumerate(((300, 168), (318, 180), (336, 192),
                                   (354, 204), (372, 216))):
         blob(tx, ty, 5 - i // 2, WHITE)
+    # A DEVELOPING flag on the lead picture, painted last so it sits on top.
+    fill(36, 152, 130, 20, RED)
+    draw_text(42, 156, "DEVELOPING", 2, WHITE)
 
 
 def column_story(x, ky, hy, by, kicker, head, body):
@@ -341,6 +385,7 @@ def main():
 
     # Markets band.
     fill(28, 958, 968, 40, NAVY)
+    draw_market_icons()
     draw_centered(28, 971, 968,
                   "MARKETS: BRENT $92.94 (-2.5%) - WTI $84.36 (-3%) "
                   "- BITCOIN AT TWO-YEAR LOW", 2, WHITE)
